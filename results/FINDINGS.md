@@ -16,6 +16,32 @@ All 1,945 pages of the released file (Commons parts 1-5 and Vault parts 07-11) w
 - The original photographs of Qc45-47 and Qc51 (originals are held as evidence) are what to request.
 - OCR and thumbnails were used to find pages, so a photocopy on a text-heavy page could have been missed.
 
+## 2026-11-24: Four negative results: one-slip fits, key structure, shared-key power, initials
+
+**One-slip fits are chance.** Allowing one substituted position, the 4 one-slip/homophonic fits of the
+9,000-phrase lists look like hits under "any fit counts". Priced on each reading's own repeat profile
+(2,000 decoys per reading, 12 declared cells, Bonferroni), none is notable: naive 4, priced 0. The loose
+`circles_distinct` profile expects 1-4 one-slip fits by chance (tail 33). `scripts/slip_rule.py` is the rule,
+`scripts/price_one_slip.py` reproduces `results/one_slip_pricing/`.
+
+**No shift or keyword structure in the solved keys.** Among letter-shaped symbols of Z408 and Z340, glyph
+classes taken from descriptions only (hashed before any statistic): a constant shift (T1) and a keyword-mixed
+order for upright (T2) and mirrored/rotated glyphs (T3), 100,000 shuffles each. Six tests, p = 0.33-0.97, none
+near the 0.0083 threshold. Sets are only 12-28 symbols, so only a near-complete rule would show.
+`scripts/key_structure.py`, `results/key_structure/`.
+
+**A shared Z13/Z32 key can't be tested with a 5-gram solver.** On synthetic pairs (40 shared, 40 independent
+key; Z340-like homophone counts), linking the shared symbols and comparing the joint solver score against
+fake links detects the shared key 7.5% of the time at alpha 0.05 (95% CI 2.6-19.9%; 0% at 0.01) with a
+well-calibrated 5% false-positive rate. The test has no power, so it was not run on the real ciphers. A stronger
+plaintext prior would have to show power on this bench first. `scripts/shared_key_power.py` (full run ~40 min),
+`results/shared_key_power/`.
+
+**"Z13 is word initials" is pattern-neutral.** Windows of 13 letters fitting Z13's simple-key repeat pattern:
+2 of 3,107,653 word-initial windows (brown + gutenberg) against 2 of 13,672,048 running-text windows. The
+rates' 95% intervals overlap (Bayes factor 4.4 from two hits each), so the pattern can't favour either.
+`scripts/z13_initials_rate.py`, `results/z13_initials_rate/`.
+
 ## 2026-11-23 (evening): 119,803 pre-registered Z13 phrases, incl. symbols as dashes or blanks: 0 fits
 
 **A single one-slip fit is chance.** Allowing one encoding slip, the loose `circles_distinct` reading
@@ -119,6 +145,17 @@ after-the-fact matching. Other map facts (hobbyist sources, not checked against 
 message is not a plain instruction, or Zodiac padded it, and then the cipher leaves most instructions
 open. Only new information would change this: a primary scan settling the "#" glyph and the triangle,
 or a way to confirm a landing point that was fixed before checking.
+
+## 2026-11-24: The one exploratory "candidate signal" did not replicate
+
+`explore.807.z32.columnar10` (Z32 under 60 random width-10 column orders) gave p = 0.01 against 99
+nulls (z = 3.6), power 0.33 on 6 controls; exploratory Holm p = 1.0 over ~160 testable screens, so
+about one such result was expected by chance. Following the tier rules, the single best order
+(3-6-7-5-9-1-4-8-0-2) was pre-registered as a confirmatory test
+(`hypotheses/queue/confirm-explore807.json`, committed before running) and run with fresh seeds and 50
+genuine-text controls: **p = 0.38, power 0.0**, best reading word salad ("SHESAWTHEMIDSTRENGTHOUTOFTHELAND").
+Not replicated; the screen result was chance, and this test family cannot detect real text at Z32's
+length. The bot's own run of the same spec is the official record.
 
 ## 2026-11-21 (later): Case-grounded candidate tests
 
